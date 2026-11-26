@@ -1,0 +1,92 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\figureplaceholder}[1]{%
+  \fbox{\parbox{.78\linewidth}{\centering
+    \textbf{Figure placeholder}\par\smallskip #1}}}
+\newcommand{\archivedfigure}[3]{%
+  \IfFileExists{#2}{\includegraphics[width=#1]{#2}}{\figureplaceholder{#3}}}
+\newcommand{\restrictedfigure}[3]{%
+  \ifdefined\FloodVisionLocalFigures
+    \archivedfigure{#1}{#2}{Local figure file unavailable.\par #3}%
+  \else
+    \figureplaceholder{Redistribution clearance pending.\par #3}%
+  \fi}
+
+\title{Evaluating Lightweight CNN Architectures for SAR-Based Water Segmentation Across Unseen Geographical Regions}
+\author{}
+\date{Internal manuscript draft}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We evaluated four CNN configurations for binary surface-water segmentation using dual-polarization Sentinel-1 SAR in geographically separate train, validation, and independent test partitions. MobileNetV3-Small U-Net had the highest validation IoU (83.46\%) and independent test IoU (51.76\%) in the comparison, a decrease of 31.70 percentage points. Independent regional IoU was 27.28\% in Pakistan and 69.76\% in Spain. The model had the lowest measured batch-one forward latency (71.99 ms CPU and 9.35 ms GPU), while two alternatives contained fewer parameters. Very sparse and water-free tiles exhibited important errors. A tiled GIS prototype demonstrates local analysis of predicted water. These single-seed results do not establish performance for newly flooded extent or operational warning.
+\end{abstract}
+\noindent\textbf{Keywords:} Sentinel-1, SAR, surface water, semantic segmentation, geographical generalization.
+
+\section{Introduction and related work}
+Sen1Floods11 provides georeferenced imagery and labels for evaluating SAR-based water and flood mapping \cite{bonafilia2020}. The evaluated systems draw on U-Net encoder--decoder designs \cite{ronneberger2015}, residual backbones \cite{he2016}, and MobileNetV3 feature extraction \cite{howard2019}. The comparisons assess the configured systems and cannot isolate pretraining, backbone, and decoder effects. The broader review of SAR segmentation, geographical domain shift, transfer learning, and imbalance-sensitive losses remains in progress.
+
+\section{Research questions}
+We examine loss choice, architecture differences, geographical transfer, runtime trade-offs, and sparse-water failure modes. The system demonstration addresses repeatable tiled inference and GIS outputs. We hypothesized that overlap-aware losses and efficient encoders could improve the observed trade-off. The archived experiments compare existing design choices and provide descriptive findings.
+
+\section{Materials and methods}
+The Sen1Floods11 v1.1 hand-labeled subset uses 512 by 512 VV/VH tiles. Targets code water as 1, non-water as 0, and invalid pixels as $-1$. Training used 340 tiles from USA, India, Paraguay, Ghana, Sri Lanka, Somalia, and Bolivia. The 48 validation tiles were from Mekong and Nigeria. The independent test used 58 tiles from Pakistan (28) and Spain (30). Training and validation water shares were 8.56\% and 23.92\% of valid labeled pixels, respectively. Figure~\ref{fig:inputs} shows one example.
+
+\begin{figure}[htbp]
+\centering
+\restrictedfigure{\linewidth}{../../../docs/assets/dataset/sar-labels.png}
+  {Sentinel-1 VV and VH channels alongside the corresponding hand-labeled water mask (D01).}
+\caption{VV and VH input channels and their hand-labeled target. Source: saved output of the dataset exploration notebook, figure D01 in the repository figure index.}
+\label{fig:inputs}
+\end{figure}
+
+The shared normalization clips channels to the training-fitted 1st and 99th percentile bounds before standardization. The same fitting record uses seed 42 and at most 5,000 sampled pixels per image. Invalid inputs are masked and filled with zero for tensors. Synchronized flips and right-angle rotations apply to training only. The architecture comparison uses AdamW and unweighted BCE plus Dice with seed 42. Validation IoU selects checkpoints and the water probability cutoff is 0.5. The Baseline CNN uses a pooled encoder with a direct decoder, U-Net concatenates encoder skips, and the ResNet18 and MobileNetV3-Small variants use pretrained, SAR-adapted encoders and multiscale skips.
+
+Let $TP$, $FP$, and $FN$ denote valid-pixel confusion counts. Water IoU is $TP/(TP+FP+FN)$ and Dice is $2TP/(2TP+FP+FN)$. Precision divides $TP$ by $TP+FP$ and recall by $TP+FN$. Main metrics pool pixel counts before computing ratios. A tile-level macro mean instead averages defined per-tile metrics.
+
+\section{Experimental results}
+Table~\ref{tab:loss} shows the Baseline CNN loss comparison. BCE plus Dice led validation IoU, while weighted BCE raised recall and reduced precision relative to that configuration. Table~\ref{tab:architecture} and Figure~\ref{fig:test} show the selected checkpoints. Every model lost IoU on the independent test partition. The pooled and macro independent IoUs for MobileNet were 51.76\% and 35.20\%, respectively.
+
+\input{tables.tex}
+
+\begin{figure}[htbp]
+\centering
+\archivedfigure{\linewidth}{../../../docs/assets/evaluation/validation-vs-independent.png}
+  {Chart file unavailable. The paired validation and independent test IoUs for all four models are in Table~\ref{tab:architecture}.}
+\caption{Validation versus independent test IoU. Source: archived independent test comparison CSV and generated chart E05.}
+\label{fig:test}
+\end{figure}
+
+Table~\ref{tab:regional} shows regional results. The Spain--Pakistan difference for MobileNet was 42.49 percentage points before rounding the individual scores. Water prevalence and invalid coverage differ between the regions. This comparison leaves the causes of the gap unresolved.
+
+\section{Computational efficiency}
+Table~\ref{tab:latency} gives mean model-forward latency at batch size 1, with 10 warmups and 50 measured repetitions per reported device. Host details are not independently established by the timing table. The reference Mekong full pipeline recorded 3.41 s in memory and 3.05 s disk-backed, using an internal timer before report and manifest publication. These values describe distinct pipeline modes, including enabled GIS operations.
+
+\section{Qualitative and failure analysis}
+The archived qualitative set retains best, median, and worst cases by MobileNet tile IoU in Pakistan and Spain. Figure~\ref{fig:fail} shows one failure. The manuscript figure plan links all six original panels. MobileNet's very sparse group (10 tiles) had 9.21\% mean tile IoU and 2.89\% pooled IoU. The high-coverage group (11 tiles) had 71.10\% mean tile IoU and 71.62\% pooled IoU. The seven water-free tiles yielded 202,493 false positives, a pooled pixel false-positive rate of 14.05\%, and no entirely clean predictions.
+
+\begin{figure}[htbp]
+\centering
+\restrictedfigure{.86\linewidth}{../../figures/qualitative/pakistan_worst_Pakistan_366265.pdf}
+  {Pakistan\_366265 input imagery, ground truth, water probability, and model prediction and error maps (Q03).}
+\caption{Pakistan's archived worst MobileNet example (Pakistan\_366265). The full qualitative supplement includes successful, median and unsuccessful cases for both regions.}
+\label{fig:fail}
+\end{figure}
+
+\section{Discussion and practical implementation}
+MobileNetV3-Small U-Net combined the highest measured IoU and lowest latency in the evaluated set. The Baseline CNN and U-Net were smaller by parameter count. The prototype verifies the model bundle, blends overlapping tile probabilities, and publishes selected georeferenced raster and vector products through a staged local directory. The Mekong regression checks prediction consistency on a validation-region scene.
+
+\section{Threats, limitations, and future work}
+Single-seed results do not quantify run-to-run variation, and the study does not establish statistical significance. Region, valid coverage, label prevalence and sensor conditions may vary together. Nearby tiles and pixels can be dependent. Multiple seeds and fresh held-out events, controlled pretraining and decoder comparisons, and reproducible host and pipeline benchmarks are priorities. Predicted water can include permanent water, so newly flooded extent requires temporal or independent evidence. The use case is a research prototype for surface-water analysis.
+
+\section{Conclusion}
+The compact selected configuration offers the best observed accuracy--latency trade-off in the comparison. Independent geographical evaluation and dry-scene errors reveal substantial limits. These results motivate wider validation and error analysis before broader use.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

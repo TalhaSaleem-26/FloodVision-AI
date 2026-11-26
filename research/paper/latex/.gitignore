@@ -1,0 +1,15 @@
+/main.pdf
+/main-local.pdf
+/main-public.pdf
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex
+*.synctex.gz
+*.toc
+*.lof
+*.lot

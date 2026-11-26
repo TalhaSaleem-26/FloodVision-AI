@@ -1,0 +1,63 @@
+\begin{table}[htbp]
+\centering
+\caption{Baseline CNN loss comparison on validation. The score denominators pool valid pixels.}
+\label{tab:loss}
+\begin{tabular}{llrrr}
+\toprule
+Experiment & Loss & IoU & Precision & Recall \\
+\midrule
+EXP001 & Masked BCE & 79.58\% & 87.92\% & 89.35\% \\
+EXP002 & Weighted BCE & 78.06\% & 82.08\% & 94.09\% \\
+EXP003 & BCE plus Dice & 81.12\% & 91.96\% & 87.31\% \\
+EXP004 & Weighted BCE plus Dice & 79.46\% & 84.54\% & 92.96\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Parameter counts and pooled IoU by partition. The gap is in percentage points (pp).}
+\label{tab:architecture}
+\begin{tabular}{lrrrr}
+\toprule
+Model & Parameters & Validation IoU & Test IoU & Gap (pp) \\
+\midrule
+Baseline CNN & 434,209 & 81.12\% & 43.68\% & 37.44 \\
+U-Net & 482,593 & 82.03\% & 38.02\% & 44.02 \\
+ResNet18 U-Net & 14,238,145 & 81.24\% & 45.53\% & 35.72 \\
+MobileNetV3-Small U-Net & 1,034,057 & 83.46\% & 51.76\% & 31.70 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Pooled independent regional IoU.}
+\label{tab:regional}
+\begin{tabular}{lrr}
+\toprule
+Model & Pakistan & Spain \\
+\midrule
+Baseline CNN & 20.52\% & 62.74\% \\
+U-Net & 17.33\% & 57.31\% \\
+ResNet18 U-Net & 21.65\% & 64.02\% \\
+MobileNetV3-Small U-Net & 27.28\% & 69.76\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{Mean batch-one forward latency by device in milliseconds.}
+\label{tab:latency}
+\begin{tabular}{lrr}
+\toprule
+Model & CPU (ms) & GPU (ms) \\
+\midrule
+Baseline CNN & 144.93 & 14.77 \\
+U-Net & 209.14 & 18.49 \\
+ResNet18 U-Net & 258.22 & 27.05 \\
+MobileNetV3-Small U-Net & 71.99 & 9.35 \\
+\bottomrule
+\end{tabular}
+\end{table}
