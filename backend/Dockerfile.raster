@@ -1,0 +1,19 @@
+FROM python:3.12.10-slim
+
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+
+WORKDIR /service
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libexpat1 \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt requirements-raster.txt ./
+
+RUN python -m pip install --no-cache-dir -r requirements.txt -r requirements-raster.txt
+
+COPY app ./app
+
+USER 65534:65534
+
+CMD ["python", "-m", "uvicorn", "app.workers.raster_renderer:app", "--host", "0.0.0.0", "--port", "8090", "--no-access-log", "--limit-concurrency", "8"]

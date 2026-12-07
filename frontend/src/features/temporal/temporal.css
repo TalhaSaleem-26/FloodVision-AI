@@ -1,0 +1,43 @@
+.temporal { display: grid; gap: 1rem; }
+.temporal-panel { min-width: 0; }
+.temporal-panel h2 { margin-top: 0; }
+.temporal fieldset { min-width: 0; border: 0; margin: 0; padding: 0; display: grid; gap: .75rem; }
+.temporal fieldset fieldset { padding: .9rem; border: 1px solid var(--gis-line); border-radius: .75rem; }
+.temporal fieldset legend { padding: .2rem .3rem; font-weight: 700; }
+.temporal label { display: grid; gap: .25rem; min-width: 0; }
+.temporal label:has(input[type="checkbox"]) { display: flex; align-items: center; gap: .6rem; min-height: 44px; }
+.temporal label input[type="checkbox"] {
+  flex: none;
+  inline-size: 1.1rem;
+  block-size: 1.1rem;
+  min-block-size: 1.1rem;
+  margin: 0;
+  accent-color: #5991f6;
+}
+.temporal select, .temporal input { max-width: 100%; min-width: 0; }
+.temporal-pair, .temporal-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.temporal-single { max-width: 48rem; }
+.temporal-controls, .temporal-legend { display: flex; gap: .8rem; align-items: flex-end; flex-wrap: wrap; margin-block: .7rem; }
+.temporal-stats > div { padding: .8rem; border: 1px solid var(--gis-line); border-radius: .6rem; }
+.temporal-stats dd { margin: .3rem 0 0; font-variant-numeric: tabular-nums; }
+.temporal figcaption { margin-top: .35rem; }
+.temporal figure { margin: 0; }
+.temporal-raster { position: relative; overflow: hidden; border-radius: .55rem; background: #223344; }
+.temporal-raster img { display: block; width: 100%; image-rendering: pixelated; }
+.temporal-raster img + img { position: absolute; inset: 0; }
+.temporal-marker, .temporal-divider, .temporal-outline { position: absolute; pointer-events: none; }
+.temporal-marker { width: 10px; height: 10px; border-radius: 50%; border: 2px solid white; background: #223344; transform: translate(-50%, -50%); }
+.temporal-divider { top: 0; bottom: 0; border-left: 2px solid white; }
+.temporal-outline { border: 2px dashed white; }
+.temporal-legend { list-style: none; padding: 0; }
+.temporal-legend li { display: flex; gap: .4rem; align-items: center; }
+.temporal-legend span { width: .9rem; height: .9rem; border-radius: .2rem; border: 1px solid currentColor; }
+@media (max-width: 600px) {
+  .temporal-pair, .temporal-stats { grid-template-columns: minmax(0, 1fr); }
+}
+
+.temporal-pair [data-acquisition] { background: var(--canvas); border-block-start: .25rem solid var(--chart-primary); }
+.temporal-pair [data-acquisition="after"] { border-block-start-color: var(--chart-secondary); }
+.temporal-pair legend { background: var(--surface); border-radius: var(--radius-sm); padding-inline: .55rem; }
+.temporal-stats > div { background: var(--subtle); }
+.temporal-stats > div > dd:first-of-type { color: var(--accent); font-size: clamp(1.1rem, 2vw, 1.45rem); font-weight: 700; }

@@ -1,0 +1,46 @@
+.activity-list { list-style: none; padding: 0; }
+.activity-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .4rem 1rem;
+  padding-block: .75rem;
+  border-block-end: 1px solid var(--gis-line);
+}
+.activity-list time { margin-inline-start: auto; color: var(--muted); }
+.activity-list strong { font-size: .88rem; }
+.intelligence-panel fieldset {
+  display: grid;
+  min-width: 0;
+  gap: .75rem;
+  border: 1px solid var(--gis-line);
+}
+.intelligence-fields,.intelligence-series dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,9rem),1fr));
+  gap: .75rem;
+}
+.intelligence-panel .intelligence-check { display: flex; align-items: center; gap: .5rem; }
+.intelligence-panel .intelligence-check input { inline-size: 1.1rem; min-block-size: 1.1rem; }
+.intelligence-footprints {
+  position: relative;
+  width: min(100%,35rem);
+  aspect-ratio: 2;
+  border: 1px solid var(--gis-line);
+  background-image: linear-gradient(90deg,var(--gis-line) 1px,transparent 1px),
+    linear-gradient(var(--gis-line) 1px,transparent 1px);
+  background-size: 10% 10%;
+}
+.intelligence-footprints span {
+  position: absolute;
+  background: #147c8260;
+  border: 1px solid #4dbdbd;
+}
+
+.activity-console, .activity-feed, .activity-monitoring { display: grid; gap: 1rem; min-inline-size: 0; align-content: start; }
+.activity-feed .activity-list li { border-inline-start: 2px solid var(--chart-primary); padding-inline-start: .8rem; }
+.activity-monitoring .intelligence-panel { border-block-start: .22rem solid var(--chart-secondary); }
+@media (min-width: 76rem) { .activity-console { grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); align-items: start; } }
+.monitor-summary { display:flex; flex-wrap:wrap; gap:1rem 2rem; padding:.8rem 0; border-block:1px solid var(--border); }
+.monitor-summary dt { color:var(--muted); }
+.monitor-summary dd { margin:.25rem 0 0; font-weight:700; }

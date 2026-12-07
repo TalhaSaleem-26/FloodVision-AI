@@ -1,0 +1,175 @@
+name: floodvision-phase453
+
+x-database: &database
+  image: postgis/postgis:17-3.5@sha256:01a6a70e41e6c4467c8f55f6063555ed72db2d6662cd0d571040d42eadaeb6f6
+  environment:
+    POSTGRES_USER: fv_admin
+    POSTGRES_PASSWORD: ${FV_DB_ADMIN_PASSWORD:?Set FV_DB_ADMIN_PASSWORD}
+    FV_MIGRATOR_PASSWORD: ${FV_MIGRATOR_PASSWORD:?Set FV_MIGRATOR_PASSWORD}
+    FV_RUNTIME_PASSWORD: ${FV_RUNTIME_PASSWORD:?Set FV_RUNTIME_PASSWORD}
+    POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256"
+  configs:
+    - source: db-bootstrap
+      target: /docker-entrypoint-initdb.d/20-floodvision.sh
+  healthcheck:
+    test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U fv_admin -d $$POSTGRES_DB"]
+    interval: 2s
+    timeout: 3s
+    retries: 25
+
+x-redis: &redis
+  image: redis:7.4.2-alpine@sha256:02419de7eddf55aa5bcf49efb74e88fa8d931b4d77c07eff8a6b2144472b6952
+  command: ["sh", "-ec", 'test -n "$$REDISCLI_AUTH"; exec redis-server --appendonly yes --maxmemory-policy noeviction --requirepass "$$REDISCLI_AUTH"']
+  healthcheck:
+    test: ["CMD-SHELL", "redis-cli ping | grep -qx PONG"]
+    interval: 2s
+    timeout: 2s
+    retries: 20
+
+x-storage: &storage
+  image: ghcr.io/versity/versitygw:v1.11.0@sha256:8319a530d08d537426e2f855bae5280709795dc73a3f0c347973ef915d6343c5
+  command: ["--port", ":9000", "--health", "/health", "posix", "/data"]
+  healthcheck:
+    test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1:9000/health"]
+    interval: 2s
+    timeout: 2s
+    retries: 20
+
+services:
+  db:
+    <<: *database
+    ports: ["127.0.0.1:${FV_DEV_DB_PORT:-55433}:5432"]
+    environment:
+      POSTGRES_USER: fv_admin
+      POSTGRES_PASSWORD: ${FV_DB_ADMIN_PASSWORD:?Set FV_DB_ADMIN_PASSWORD}
+      FV_MIGRATOR_PASSWORD: ${FV_MIGRATOR_PASSWORD:?Set FV_MIGRATOR_PASSWORD}
+      FV_RUNTIME_PASSWORD: ${FV_RUNTIME_PASSWORD:?Set FV_RUNTIME_PASSWORD}
+      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256"
+      POSTGRES_DB: floodvision_dev
+    volumes: [dev-data:/var/lib/postgresql/data]
+  test-db:
+    <<: *database
+    profiles: [test]
+    ports: ["127.0.0.1:${FV_TEST_DB_PORT:-55434}:5432"]
+    environment:
+      POSTGRES_USER: fv_admin
+      POSTGRES_PASSWORD: ${FV_DB_ADMIN_PASSWORD:?Set FV_DB_ADMIN_PASSWORD}
+      FV_MIGRATOR_PASSWORD: ${FV_MIGRATOR_PASSWORD:?Set FV_MIGRATOR_PASSWORD}
+      FV_RUNTIME_PASSWORD: ${FV_RUNTIME_PASSWORD:?Set FV_RUNTIME_PASSWORD}
+      POSTGRES_INITDB_ARGS: "--auth-host=scram-sha-256"
+      POSTGRES_DB: floodvision_test
+    tmpfs: [/var/lib/postgresql/data]
+  redis:
+    <<: *redis
+    profiles: [orchestration]
+    environment:
+      REDISCLI_AUTH: ${FV_REDIS_PASSWORD:-}
+    ports: ["127.0.0.1:${FV_REDIS_PORT:-56379}:6379"]
+    volumes: [redis-data:/data]
+  test-redis:
+    <<: *redis
+    profiles: [test-orchestration]
+    environment:
+      REDISCLI_AUTH: ${FV_TEST_REDIS_PASSWORD:-}
+    ports: ["127.0.0.1:${FV_TEST_REDIS_PORT:-56380}:6379"]
+    tmpfs: [/data]
+  storage:
+    <<: *storage
+    profiles: [orchestration]
+    environment:
+      ROOT_ACCESS_KEY_ID: ${FV_STORAGE_ACCESS_KEY:-}
+      ROOT_SECRET_ACCESS_KEY: ${FV_STORAGE_SECRET_KEY:-}
+    ports: ["127.0.0.1:${FV_STORAGE_PORT:-59000}:9000"]
+    volumes: [storage-data:/data]
+  test-storage:
+    <<: *storage
+    profiles: [test-orchestration]
+    environment:
+      ROOT_ACCESS_KEY_ID: ${FV_TEST_STORAGE_ACCESS_KEY:-}
+      ROOT_SECRET_ACCESS_KEY: ${FV_TEST_STORAGE_SECRET_KEY:-}
+    ports: ["127.0.0.1:${FV_TEST_STORAGE_PORT:-59001}:9000"]
+    tmpfs: [/data]
+  storage-init:
+    build: .
+    profiles: [init]
+    environment:
+      FLOODVISION_S3_ENDPOINT: http://storage:9000
+      FLOODVISION_S3_ADDRESSING: path
+      FLOODVISION_S3_BUCKET: ${FV_STORAGE_BUCKET:-}
+      FLOODVISION_S3_ACCESS_KEY: ${FV_STORAGE_ACCESS_KEY:-}
+      FLOODVISION_S3_SECRET_KEY: ${FV_STORAGE_SECRET_KEY:-}
+    command: ["python", "-m", "app.integrations.bootstrap"]
+  verification-worker:
+    build: .
+    profiles: [worker]
+    env_file:
+      - path: ${FV_WORKER_ENV_FILE:-.env.worker}
+        required: false
+    command: ["sh", "-ec", 'exec celery -A app.workers.celery_app worker --loglevel=INFO --concurrency=1 -Q "$${FLOODVISION_QUEUE_NAMESPACE:-floodvision}.verification"']
+  inference-worker:
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile.inference
+    profiles: [inference]
+    env_file:
+      - path: ${FV_INFERENCE_ENV_FILE:-.env.inference}
+        required: false
+    environment:
+      FLOODVISION_INFERENCE_BUNDLE_DIR: /model
+      FLOODVISION_INFERENCE_WORK_DIR: /scratch
+      TMPDIR: /scratch
+    volumes:
+      - type: bind
+        source: ${FV_INFERENCE_BUNDLE_PATH:-../ml/artifacts/production}
+        target: /model
+        read_only: true
+        bind:
+          create_host_path: false
+    tmpfs: ["/scratch:mode=1777,size=536870912"]
+    read_only: true
+    mem_limit: ${FV_INFERENCE_MEMORY:-2g}
+    cpus: ${FV_INFERENCE_CPUS:-2}
+    stop_grace_period: 4m
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD-SHELL", "test -s /scratch/worker-ready.json"]
+      interval: 2s
+      timeout: 2s
+      retries: 30
+
+  raster-worker:
+    build: {context: ., dockerfile: Dockerfile.raster}
+    profiles: [raster]
+    env_file:
+      - path: ${FV_RASTER_WORKER_ENV_FILE:-.env.raster-worker}
+        required: false
+    environment:
+      FLOODVISION_RASTER_WORK_DIR: /scratch
+      TMPDIR: /scratch
+    command: ["sh", "-ec", 'exec celery -A app.workers.raster_worker worker --loglevel=INFO --concurrency=1 -Q "$${FLOODVISION_QUEUE_NAMESPACE:-floodvision}.raster"']
+    tmpfs: ["/scratch:mode=1777,size=536870912"]
+    read_only: true
+    mem_limit: 768m
+    cpus: 1
+    stop_grace_period: 5m
+    security_opt: ["no-new-privileges:true"]
+  raster-renderer:
+    build: {context: ., dockerfile: Dockerfile.raster}
+    profiles: [raster]
+    env_file:
+      - path: ${FV_RASTER_RENDERER_ENV_FILE:-.env.raster-renderer}
+        required: false
+    expose: ["8090"]
+    read_only: true
+    tmpfs: ["/tmp:mode=1777,size=33554432"]
+    mem_limit: 384m
+    cpus: 1
+    security_opt: ["no-new-privileges:true"]
+
+configs:
+  db-bootstrap:
+    file: ./database/bootstrap.sh
+volumes:
+  dev-data:
+  redis-data:
+  storage-data:

@@ -1,0 +1,6 @@
+.geographic-locator { margin:.7rem 0; }
+.geographic-locator > div { position:relative; background:#142738; overflow:hidden; border-radius:.4rem; }
+.geographic-locator img { display:block; width:100%; height:auto; aspect-ratio:2; }
+.geographic-locator span { position:absolute; width:.8rem; height:.8rem; border:2px solid white; box-shadow:0 0 0 2px #052735; background:#007c8c; border-radius:50%; transform:translate(-50%,-50%); }
+.geographic-locator figcaption { padding-block:.4rem; font-size:.8rem; font-variant-numeric:tabular-nums; }
+.geographic-locator small { display:block; }

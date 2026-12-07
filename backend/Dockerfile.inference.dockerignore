@@ -1,0 +1,13 @@
+**
+!backend/
+!backend/requirements.txt
+!backend/requirements.inference.txt
+!backend/requirements.inference.lock.txt
+!backend/app/
+!backend/app/**
+!ml/
+!ml/pyproject.toml
+!ml/src/
+!ml/src/**
+**/__pycache__/
+**/*.pyc

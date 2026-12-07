@@ -1,0 +1,72 @@
+.analytics { grid-template-columns: minmax(0, 1fr); }
+.analytics-filters, .analytics-kpis { display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); }
+.analytics-filters label, .analytics .gis-panel, .analytics-table { min-inline-size: 0; }
+.analytics-filters input[type=date] { inline-size: 100%; }
+.analytics-kpis > div { border-inline-start: 2px solid #35a4ae; padding-inline: .55rem; }
+.analytics-kpis dd { font-size: 1.35rem; font-weight: 700; }
+.analytics-trend { min-height: 96px; display: flex; align-items: end; gap: min(2px, .2%); margin-block: 1rem; border-block-end: 1px solid var(--gis-line); }
+.analytics-trend > div { flex: 1; background: #35a4ae; border-radius: 2px 2px 0 0; }
+.analytics-table { overflow: auto; }
+.analytics table { border-collapse: collapse; text-align: start; }
+.analytics td, .analytics th { padding: .55rem; text-align: start; border-block-end: 1px solid var(--gis-line); }
+.analytics td { font-variant-numeric: tabular-nums; }
+.analytics-table table { min-width: 100%; }
+.analytics-table th, .analytics-table td { overflow-wrap: normal; }
+.analytics-table thead th, .analytics-table td { white-space: nowrap; }
+.analytics-table tbody th { min-width: 9rem; overflow-wrap: break-word; }
+.analytics-table input[type="checkbox"] { inline-size: 1.15rem; block-size: 1.15rem; }
+.analytics-activity .analytics-kpis { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+@media (max-width: 1240px) {
+  .analytics-activity .analytics-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .analytics-activity .analytics-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.analytics-boxplot {
+  position: relative;
+  min-width: 6rem;
+  height: 1rem;
+  margin-inline: .25rem;
+  background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat;
+}
+
+.analytics-boxplot span,
+.analytics-boxplot i {
+  position: absolute;
+  top: .2rem;
+  bottom: .2rem;
+}
+
+.analytics-geography {
+  display: grid;
+  grid-template: repeat(18, 1fr) / repeat(36, 1fr);
+  aspect-ratio: 2;
+  max-width: 36rem;
+  margin-block: 1rem;
+  border: 1px solid var(--gis-line);
+  background-image: linear-gradient(90deg, var(--gis-line) 1px, transparent 1px),
+    linear-gradient(var(--gis-line) 1px, transparent 1px);
+  background-size: calc(100% / 36) calc(100% / 18);
+}
+
+.analytics-geography span {
+  background: currentColor;
+}
+
+.analytics-boxplot span {
+  background: currentColor;
+  opacity: .35;
+}
+
+.analytics-boxplot i {
+  border-inline-start: 2px solid currentColor;
+  transform: translateX(-50%);
+}
+
+.analytics-filters { align-items: end; padding: .85rem; background: var(--surface); border-block: 1px solid var(--border); }
+.analytics-activity .analytics-kpis dd { color: var(--accent); font-variant-numeric: tabular-nums; }
+.analytics-trend { background: repeating-linear-gradient(to top, var(--border) 0 1px, transparent 1px 25%); }
+.distribution-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:1rem; }
+.distribution-grid article { border-block-start:2px solid var(--chart-primary); padding:.5rem .25rem; }
+.distribution-grid h3 { margin:0; font-size:.95rem; }
+.distribution-grid .analytics-boxplot { margin-block:.8rem; }

@@ -1,0 +1,57 @@
+.report-panel {
+  padding: clamp(.9rem, 2vw, 1.4rem);
+}
+
+.report-actions {
+  display: flex;
+  gap: .65rem 1rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.report-records {
+  list-style: none;
+  padding: 0;
+}
+
+.report-records li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  border-block-end: 1px solid var(--gis-line);
+  padding-block: .7rem;
+}
+
+.report-records small {
+  display: block;
+}
+
+.report-preview {
+  border: 1px solid var(--gis-line);
+  border-radius: .6rem;
+  background: var(--surface);
+  padding: .55rem;
+}
+
+.report-preview-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: .45rem .8rem;
+  margin-block-end: .55rem;
+}
+
+.report-preview-page { max-width: 900px; margin-inline: auto; }
+.report-preview-page canvas:not([hidden]) { display: block; width: 100%; height: auto; }
+.report-preview pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.report-workbench { display: grid; gap: 1rem; align-items: start; min-inline-size: 0; }
+.report-document { border-block-start: .22rem solid var(--chart-primary); }
+.report-provenance { color: var(--muted); }
+@media (min-width: 76rem) {
+  .report-workbench { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); }
+  .report-document { grid-row: span 2; }
+}

@@ -1,0 +1,82 @@
+{
+  "models": [
+    {
+      "model": "MobileNetV3-Small U-Net",
+      "parameters": "1,034,057",
+      "validation": 83.4588667782897,
+      "test": 51.76221846459113,
+      "cpu": "71.99",
+      "gpu": "9.35"
+    },
+    {
+      "model": "U-Net",
+      "parameters": "482,593",
+      "validation": 82.03486158653232,
+      "test": 38.015989858471876,
+      "cpu": "209.14",
+      "gpu": "18.49"
+    },
+    {
+      "model": "ResNet18 U-Net",
+      "parameters": "14,238,145",
+      "validation": 81.24451593268624,
+      "test": 45.52895558070003,
+      "cpu": "258.22",
+      "gpu": "27.05"
+    },
+    {
+      "model": "Baseline CNN",
+      "parameters": "434,209",
+      "validation": 81.11520695914109,
+      "test": 43.67989290064089,
+      "cpu": "144.93",
+      "gpu": "14.77"
+    }
+  ],
+  "regions": [
+    {
+      "experiment_id": "EXP007",
+      "region": "Pakistan",
+      "samples": 28,
+      "iou": 0.2727787119117464,
+      "dice": 0.4286349376507496,
+      "precision": 0.31412981065284273,
+      "recall": 0.674500814920108
+    },
+    {
+      "experiment_id": "EXP007",
+      "region": "Spain",
+      "samples": 30,
+      "iou": 0.6976298549471818,
+      "dice": 0.8218868829552801,
+      "precision": 0.7359911478808139,
+      "recall": 0.9304810624692572
+    }
+  ],
+  "intervals": [
+    {
+      "comparison": "EXP007 minus EXP003",
+      "delta_iou_pp": "8.082325563950238",
+      "percentile_2_5_pp": "3.613437590221501",
+      "percentile_97_5_pp": "13.01651745498511",
+      "draws": "20000",
+      "seed": "42"
+    },
+    {
+      "comparison": "EXP007 minus EXP005",
+      "delta_iou_pp": "13.74622860611925",
+      "percentile_2_5_pp": "8.52666424865109",
+      "percentile_97_5_pp": "19.545910208429788",
+      "draws": "20000",
+      "seed": "42"
+    },
+    {
+      "comparison": "EXP007 minus EXP006",
+      "delta_iou_pp": "6.233280394441937",
+      "percentile_2_5_pp": "1.8290433652339266",
+      "percentile_97_5_pp": "11.039645722690548",
+      "draws": "20000",
+      "seed": "42"
+    }
+  ]
+}

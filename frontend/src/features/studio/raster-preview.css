@@ -1,0 +1,15 @@
+.raster-preview { display: grid; gap: 1rem; }
+.raster-preview h2, .raster-preview p, .raster-frame { margin: 0; }
+.raster-eyebrow { font-size: .76rem; font-weight: 650; letter-spacing: .12em; text-transform: uppercase; }
+.raster-tabs { display: flex; flex-wrap: wrap; gap: .45rem; }
+.raster-tabs button, .raster-preview .raster-prepare { min-height: 44px; border-radius: .65rem; }
+.raster-tabs button[aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: -2px; font-weight: 700; }
+.raster-frame { display: grid; align-content: center; gap: .75rem; min-height: 10rem; padding: clamp(.65rem, 3vw, 1.25rem); border-radius: 1rem; border: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
+.raster-tiles { display: grid; width: min(100%, 28rem); margin: auto; overflow: hidden; background: #111d2a; border-radius: .65rem; }
+.raster-tiles img { width: 100%; aspect-ratio: 1; display: block; }
+.raster-frame figcaption { display: flex; align-items: center; gap: .55rem; font-size: .85rem; }
+.raster-key { flex: 0 0 2rem; height: .6rem; border-radius: .2rem; background: linear-gradient(90deg, #000, #fff); border: 1px solid #666; }
+.raster-key--water_mask { background: linear-gradient(90deg, #263142 50%, #21c7ee 50%); }
+.raster-key--water_probability { background: linear-gradient(90deg, #182446, #328cb1, #86f5e1); }
+.raster-coordinates { font-variant-numeric: tabular-nums; font-size: .82rem; overflow-wrap: anywhere; }
+.raster-prepare { justify-self: start; }

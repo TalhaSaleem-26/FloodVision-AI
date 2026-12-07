@@ -1,0 +1,46 @@
+.copilot-workspace { display: grid; grid-template-columns: minmax(9rem, 12rem) minmax(0, 1fr) minmax(11rem, 15rem); gap: .8rem; align-items: start; }
+.copilot .gis-panel h2 { margin-top: .15rem; }
+.copilot-list, .copilot-turns { list-style: none; padding: 0; }
+.copilot-list button, .copilot aside button { width: 100%; margin-bottom: .25rem; }
+.copilot [aria-current="true"] { border-color: #528dd9; }
+.copilot-title { display: flex; flex-wrap: wrap; align-items: end; gap: .6rem; }
+.copilot-title label { flex: 1 1 12rem; }
+.copilot-actions { margin-block: .5rem; }
+.copilot-turns > li { border-top: 1px solid var(--gis-line); padding: .8rem 0; }
+.copilot-question { font-weight: 700; white-space: pre-wrap; }
+.copilot-evidence { display: grid; gap: .65rem; }
+.copilot-evidence article { border: 1px solid var(--gis-line); padding: .7rem; border-radius: .6rem; }
+.copilot-evidence h3 { font-size: .95rem; margin: 0; }
+.copilot-evidence meter { inline-size: min(100%, 12rem); display: block; }
+.copilot textarea { width: 100%; min-height: 6rem; }
+.copilot button { padding: .3rem .6rem; }
+@media (max-width: 960px) {
+  .copilot-workspace { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .copilot-main { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (max-width: 560px) {
+  .copilot-workspace { grid-template-columns: minmax(0, 1fr); }
+  .copilot-main { grid-row: 3; }
+}
+.copilot-picker { display: grid; gap: .55rem; margin-block: .75rem; }
+.copilot-record-results { max-block-size: 18rem; overflow-y: auto; }
+.copilot-record-results button { inline-size: 100%; text-align: start; overflow-wrap: anywhere; }
+.copilot-record-results button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset .2rem 0 var(--accent); }
+
+.copilot-main { display: grid; gap: .85rem; }
+.copilot-empty { border-inline-start: .2rem solid var(--accent); padding: .8rem 1rem; background: var(--subtle); }
+.copilot-turns { margin: 0; }
+.copilot-turns > li { display: grid; gap: .7rem; }
+.copilot-turns .copilot-question {
+  justify-self: end;
+  max-inline-size: min(100%, 54ch);
+  margin: 0;
+  padding: .7rem 1rem;
+  border-radius: var(--radius) var(--radius) .2rem var(--radius);
+  background: var(--subtle);
+}
+.copilot-turns .copilot-answer { font-size: 1rem; line-height: 1.65; margin: 0; overflow-wrap: anywhere; }
+.copilot-evidence { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+.copilot-evidence article { background: var(--canvas); border-inline-start: .2rem solid var(--chart-secondary); }
+.copilot-composer { border-block-start: 1px solid var(--border); padding-block-start: .85rem; margin-block-start: .4rem; }
+.copilot-composer textarea { resize: vertical; }

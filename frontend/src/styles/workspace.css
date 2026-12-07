@@ -1,0 +1,24 @@
+.gis { --gis-line: var(--border); --gis-panel: var(--surface); display: grid; gap: 1rem; min-width: 0; }
+.gis-header { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; }
+.gis-header p { text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; margin: 0; }
+.gis-header h1 { font-size: clamp(1.8rem, 4vw, 3.1rem); letter-spacing: -.04em; margin: .25rem 0 0; }
+.gis label { display: grid; gap: .32rem; font-size: .85rem; min-width: 0; }
+.gis select, .gis input:not([type=checkbox]), .gis button { min-height: 44px; max-width: 100%; }
+.gis select, .gis input:not([type=checkbox]):not([type=range]) { padding: .35rem .6rem; border: 1px solid var(--gis-line); border-radius: .55rem; color: inherit; background: var(--gis-panel); }
+.gis select option { background: Canvas; color: CanvasText; }
+.gis :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.gis-header select { width: min(20rem, 75vw); }
+.gis-panel { padding: .82rem; overflow-wrap: anywhere; }
+.gis-panel summary { cursor: pointer; font-weight: 700; min-height: 36px; align-content: center; }
+.gis-panel p { margin: .6rem 0; font-size: .82rem; }
+
+.gis-header {
+  padding: clamp(.9rem, 2vw, 1.65rem);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  border-inline-start: .25rem solid var(--accent);
+  background: linear-gradient(120deg, var(--surface) 45%, var(--subtle));
+}
+.gis-header p { color: var(--muted); }
+.gis-panel { box-shadow: 0 .3rem 1.25rem rgb(8 30 48 / .06); }
+.gis-panel > h2:first-child { margin-block-start: 0; }

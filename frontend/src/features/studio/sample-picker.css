@@ -1,0 +1,14 @@
+.sample-library { display: grid; gap: .7rem; margin-block: 1.25rem; padding-block: 1rem; border-block: 1px solid var(--border, currentColor); min-inline-size: 0; }
+.sample-library :is(h3,p) { margin: 0; }
+.sample-library select { max-inline-size: 100%; }
+.sample-library button { justify-self: start; }
+.sample-library code { overflow-wrap: anywhere; font-size: .8rem; }
+.sample-preview { display: grid; grid-template-columns: minmax(4rem, 6.25rem) minmax(0, 1fr); align-items: center; gap: .85rem; }
+.sample-preview img { inline-size: 100%; block-size: auto; border-radius: .35rem; image-rendering: pixelated; }
+.sample-library details { min-inline-size: 0; }
+.sample-library summary { cursor: pointer; }
+.sample-strip { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,5.8rem),1fr)); gap:.45rem; }
+.sample-library .sample-strip button { display:grid; justify-self:stretch; align-content:start; gap:.35rem; border:1px solid var(--border); border-radius:.4rem; overflow:hidden; padding:0; text-align:start; }
+.sample-library .sample-strip button[aria-pressed=true] { outline:2px solid var(--accent); outline-offset:1px; }
+.sample-strip img { display:block; width:100%; height:3.75rem; object-fit:cover; }
+.sample-strip span { padding:.2rem .4rem .4rem; line-height:1.25; font-size:.82rem; }

@@ -1,10 +1,10 @@
-@'
+
 # Python environments
 .venv/
 venv/
 env/
 
-# Python cache
+# Python caches
 __pycache__/
 *.py[cod]
 *.egg-info/
@@ -16,53 +16,127 @@ __pycache__/
 .ipynb_checkpoints/
 
 # Datasets
-ml/data/raw/
-ml/data/processed/
+/ml/data/raw/
+/ml/data/processed/
 
 # ML artifacts
-ml/checkpoints/
-ml/experiments/
+/ml/checkpoints/
+/ml/experiments/
+/ml/artifacts/
+/ml/outputs/
 *.pt
 *.pth
 *.ckpt
 mlruns/
 mlartifacts/
 
-# Secrets
+# Secrets and credentials
 .env
 .env.*
 !.env.example
 kaggle.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.secret
+secrets/
+credentials/
+id_rsa
+id_ed25519
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+*.dump
 
 # Frontend
 node_modules/
 dist/
 build/
+.vite/
+coverage/
 
 # IDE
 .vscode/
 .idea/
-/ml/outputs/
-/ml/artifacts/
-# Archives
-*.zip
-*.tar.gz
-# Generated inference outputs
-# OS
-.DS_Store
-Thumbs.db
-'@ | Set-Content -Encoding ascii .gitignore
 
-# Automated testing artifacts
-.pytest_cache/
+# Private exports and generated reports
+/exports/
+/docs/assets/phase46/
+/frontend/docs/screenshots/
+/backend/docs/
+/docs/PHASE_46_CREDENTIAL_ROTATION.md
+
+# Dataset-derived assets pending licensing review
+/docs/assets/dataset/
+/docs/assets/preprocessing/
+/docs/assets/inference/
+/docs/assets/geospatial/
+
+# Archives and backups
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.bak
+*.backup
+backups/
+
+# Logs
+*.log
+logs/
+
+# Testing artifacts
 .coverage
 .coverage.*
 htmlcov/
 coverage.xml
 
-# Phase 43 generated local coverage reports
+# Phase 43 local reports
 /ml/phase43-htmlcov/
 /ml/phase43-baseline.json
 /ml/phase43-final.json
 /ml/phase43-coverage.xml
 /ml/phase43-terminal.txt
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+
+# Private research and internal reports
+/exports/
+/backend/docs/
+/frontend/docs/
+/docs/PHASE_*.md
+/docs/AUTONOMOUS_*.md
+/docs/assets/phase46/
+
+# Personal documents
+*.pdf
+*.docx
+*.xlsx
+
+# Database backups
+*.sql.gz
+*.dump
+*.sqlite
+*.sqlite3
+*.db
+
+# Security audit reports
+/security-audit/
+gitleaks-report*
+working-tree.json
+git-history.json
+
+# Private certificates and credentials
+*.pem
+*.key
+*.pfx
+*.p12
+*.secret
+secrets/
+credentials/

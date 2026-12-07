@@ -1,0 +1,9 @@
+**
+!Dockerfile
+!Dockerfile.raster
+!requirements.txt
+!requirements-raster.txt
+!app/
+!app/**
+**/__pycache__/
+**/*.pyc

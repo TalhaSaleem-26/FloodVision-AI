@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "floodvision-api"
+version = "0.1.0"
+description = "FastAPI control plane for FloodVision AI"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "uvicorn>=0.34,<1",
+    "pydantic>=2.10,<3",
+    "pydantic-settings>=2.7,<3",
+    "SQLAlchemy>=2,<3",
+    "psycopg[binary]>=3.2,<4",
+    "alembic>=1.14,<2",
+    "GeoAlchemy2>=0.17,<1",
+    "PyJWT>=2.10,<3",
+    "argon2-cffi>=23,<26",
+    "email-validator>=2.2,<3",
+    "anyio>=4.1,<5",
+    "boto3>=1.40,<2",
+    "botocore>=1.40,<2",
+    "redis>=5,<7",
+    "celery[redis]>=5.5,<6",
+    "httpx>=0.28,<1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "pytest-cov>=6,<8"]
+
+[tool.setuptools.packages.find]
+include = ["app", "app.*"]
+namespaces = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "--strict-config --strict-markers"
+markers = ["postgres: requires a fresh disposable PostgreSQL/PostGIS test database"]
+
+[tool.coverage.run]
+data_file = ".venv/.coverage"
+
+[tool.coverage.report]
+include_namespace_packages = true

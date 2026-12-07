@@ -1,0 +1,68 @@
+.batch-panel {
+  min-width: 0;
+}
+
+.batch-panel fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem 1.5rem;
+  min-width: 0;
+  margin-block: 1rem;
+  border: 1px solid var(--gis-line);
+}
+
+.batch-panel fieldset label {
+  display: flex;
+  align-items: center;
+  min-block-size: 44px;
+  gap: .45rem;
+}
+
+.account-site .batch-panel input[type="checkbox"] {
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  min-block-size: 0;
+  margin: 0;
+}
+
+.batch-panel input[type="file"] {
+  display: block;
+  max-width: 100%;
+  margin-block: .5rem;
+}
+
+.batch-records {
+  list-style: none;
+  padding: 0;
+}
+
+.batch-records li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .25rem 1rem;
+  padding-block: .75rem;
+  border-block-end: 1px solid var(--gis-line);
+  overflow-wrap: anywhere;
+}
+
+.batch-records small {
+  grid-column: 1 / -1;
+}
+
+.batch-drop {
+  border: 1px dashed var(--accent);
+  border-radius: var(--radius);
+  padding: 1rem;
+  background: var(--subtle);
+}
+.batch-drop[data-dragging="true"], .batch-drop:focus-within { outline: 2px solid var(--focus); }
+.batch-drop input::file-selector-button {
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--action);
+  color: var(--on-action);
+  padding: .45rem .7rem;
+  margin-inline-end: .6rem;
+  font: inherit;
+  cursor: pointer;
+}

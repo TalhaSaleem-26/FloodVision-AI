@@ -1,0 +1,460 @@
+{
+  "architecture": {
+    "filename": "architecture_comparison.csv",
+    "sha256": "855fff79c629c49f559de1c601ab8fc44659c8c8fe25490760777aca58cb55d4",
+    "rows": [
+      {
+        "experiment_id": "EXP007",
+        "architecture": "MobileNetV3 U-Net",
+        "val_iou": 0.834588667782897,
+        "val_dice": 0.9098373738365
+      },
+      {
+        "experiment_id": "EXP005",
+        "architecture": "U-Net",
+        "val_iou": 0.8203486158653231,
+        "val_dice": 0.9013093521928064
+      },
+      {
+        "experiment_id": "EXP006",
+        "architecture": "ResNet18 U-Net",
+        "val_iou": 0.8124451593268625,
+        "val_dice": 0.8965183361780751
+      },
+      {
+        "experiment_id": "EXP003",
+        "architecture": "Baseline CNN",
+        "val_iou": 0.811152069591411,
+        "val_dice": 0.8957304946507377
+      }
+    ]
+  },
+  "independent": {
+    "filename": "independent_test_comparison.csv",
+    "sha256": "787838294634ca8cbcd74a0a9b554e0f14fdeee6b7839db2119cba2c12e1d334",
+    "rows": [
+      {
+        "experiment_id": "EXP007",
+        "architecture": "MobileNetV3 U-Net",
+        "test_iou": 0.5176221846459113,
+        "test_dice": 0.6821489431069194
+      },
+      {
+        "experiment_id": "EXP006",
+        "architecture": "ResNet18 U-Net",
+        "test_iou": 0.45528955580700026,
+        "test_dice": 0.6257030485655193
+      },
+      {
+        "experiment_id": "EXP003",
+        "architecture": "Baseline CNN",
+        "test_iou": 0.4367989290064089,
+        "test_dice": 0.6080167797848638
+      },
+      {
+        "experiment_id": "EXP005",
+        "architecture": "U-Net",
+        "test_iou": 0.38015989858471877,
+        "test_dice": 0.550892543645925
+      }
+    ]
+  },
+  "regions": {
+    "filename": "regional_test_comparison.csv",
+    "sha256": "234f79aa41515898201f6f1895a7dc1a9e16acc9431c41a40cdf51177e46bbb7",
+    "rows": [
+      {
+        "experiment_id": "EXP007",
+        "region": "Pakistan",
+        "iou": 0.2727787119117464,
+        "dice": 0.4286349376507496,
+        "samples": 28
+      },
+      {
+        "experiment_id": "EXP006",
+        "region": "Pakistan",
+        "iou": 0.21645985919403704,
+        "dice": 0.3558849189441435,
+        "samples": 28
+      },
+      {
+        "experiment_id": "EXP003",
+        "region": "Pakistan",
+        "iou": 0.20518609871525967,
+        "dice": 0.3405052529795856,
+        "samples": 28
+      },
+      {
+        "experiment_id": "EXP005",
+        "region": "Pakistan",
+        "iou": 0.173328430112562,
+        "dice": 0.29544742233158694,
+        "samples": 28
+      },
+      {
+        "experiment_id": "EXP007",
+        "region": "Spain",
+        "iou": 0.6976298549471818,
+        "dice": 0.8218868829552801,
+        "samples": 30
+      },
+      {
+        "experiment_id": "EXP006",
+        "region": "Spain",
+        "iou": 0.6401570123708991,
+        "dice": 0.7806045488846605,
+        "samples": 30
+      },
+      {
+        "experiment_id": "EXP003",
+        "region": "Spain",
+        "iou": 0.6273780183965632,
+        "dice": 0.7710292400467735,
+        "samples": 30
+      },
+      {
+        "experiment_id": "EXP005",
+        "region": "Spain",
+        "iou": 0.5731414412564008,
+        "dice": 0.7286584997705702,
+        "samples": 30
+      }
+    ]
+  },
+  "forward": {
+    "filename": "inference_benchmark.csv",
+    "sha256": "8f2150420cd846990e191b0b0c414f2169b26130c79c629609ac3e300efcf8f4",
+    "rows": [
+      {
+        "experiment_id": "EXP007",
+        "device": "cpu",
+        "batch_size": 1,
+        "mean_latency_ms": 71.9926566599679,
+        "p95_latency_ms": 75.90789200048675
+      },
+      {
+        "experiment_id": "EXP003",
+        "device": "cpu",
+        "batch_size": 1,
+        "mean_latency_ms": 144.92901267993147,
+        "p95_latency_ms": 149.8407189493264
+      },
+      {
+        "experiment_id": "EXP005",
+        "device": "cpu",
+        "batch_size": 1,
+        "mean_latency_ms": 209.14022943990858,
+        "p95_latency_ms": 216.7663653004638
+      },
+      {
+        "experiment_id": "EXP006",
+        "device": "cpu",
+        "batch_size": 1,
+        "mean_latency_ms": 258.2176898800026,
+        "p95_latency_ms": 273.87975049978195
+      },
+      {
+        "experiment_id": "EXP007",
+        "device": "cuda:0",
+        "batch_size": 1,
+        "mean_latency_ms": 9.347915320067841,
+        "p95_latency_ms": 10.10179400063862
+      },
+      {
+        "experiment_id": "EXP003",
+        "device": "cuda:0",
+        "batch_size": 1,
+        "mean_latency_ms": 14.771603599911032,
+        "p95_latency_ms": 14.974108400565456
+      },
+      {
+        "experiment_id": "EXP005",
+        "device": "cuda:0",
+        "batch_size": 1,
+        "mean_latency_ms": 18.487364140019054,
+        "p95_latency_ms": 20.54148019897184
+      },
+      {
+        "experiment_id": "EXP006",
+        "device": "cuda:0",
+        "batch_size": 1,
+        "mean_latency_ms": 27.05454655992071,
+        "p95_latency_ms": 27.76020324909041
+      }
+    ]
+  },
+  "splits": {
+    "filename": "split_class_distribution.csv",
+    "sha256": "ad7b64331d6bdc539973f61705bdd10605885de30b7aae75f1d84f35340fcd69",
+    "rows": [
+      {
+        "split": "train",
+        "samples": 340,
+        "water_percentage": 8.564868513358283,
+        "invalid_percentage": 14.093351925120635
+      },
+      {
+        "split": "val",
+        "samples": 48,
+        "water_percentage": 23.92070159037699,
+        "invalid_percentage": 11.384280522664389
+      }
+    ]
+  },
+  "ablation": {
+    "filename": "baseline_loss_ablation.csv",
+    "sha256": "19e5925fe1a677fb94ea5811568c06e8b2e490f1c839bcd48d65db5f8f65743b",
+    "rows": [
+      {
+        "experiment": "EXP003",
+        "loss_function": "BCE + Dice",
+        "val_iou": 0.811152069591411,
+        "val_dice": 0.8957304946507377
+      },
+      {
+        "experiment": "EXP001",
+        "loss_function": "Masked BCE",
+        "val_iou": 0.7957765666665109,
+        "val_dice": 0.8862756998146001
+      },
+      {
+        "experiment": "EXP004",
+        "loss_function": "Weighted BCE + Dice",
+        "val_iou": 0.7945525002555548,
+        "val_dice": 0.8855160271347936
+      },
+      {
+        "experiment": "EXP002",
+        "loss_function": "Weighted BCE",
+        "val_iou": 0.7805625833196994,
+        "val_dice": 0.876759503577134
+      }
+    ]
+  },
+  "coverage": {
+    "filename": "water_coverage_sensitivity.csv",
+    "sha256": "3596fe9474ea520d36218e3dbf976b40a989d316297d6a0e2dfc4cd938d1200a",
+    "rows": [
+      {
+        "architecture": "Baseline CNN",
+        "coverage_category": "Water-free",
+        "samples": 7,
+        "mean_iou": 0.0,
+        "global_iou": 0.0
+      },
+      {
+        "architecture": "Baseline CNN",
+        "coverage_category": "Very sparse",
+        "samples": 10,
+        "mean_iou": 0.049274786705514495,
+        "global_iou": 0.02412372221982376
+      },
+      {
+        "architecture": "Baseline CNN",
+        "coverage_category": "Sparse",
+        "samples": 22,
+        "mean_iou": 0.20605135371511676,
+        "global_iou": 0.15112071171329552
+      },
+      {
+        "architecture": "Baseline CNN",
+        "coverage_category": "Moderate",
+        "samples": 8,
+        "mean_iou": 0.4925257069959812,
+        "global_iou": 0.45799739985652693
+      },
+      {
+        "architecture": "Baseline CNN",
+        "coverage_category": "High",
+        "samples": 11,
+        "mean_iou": 0.6958875732332268,
+        "global_iou": 0.7022857626994805
+      },
+      {
+        "architecture": "MobileNetV3 U-Net",
+        "coverage_category": "Water-free",
+        "samples": 7,
+        "mean_iou": 0.0,
+        "global_iou": 0.0
+      },
+      {
+        "architecture": "MobileNetV3 U-Net",
+        "coverage_category": "Very sparse",
+        "samples": 10,
+        "mean_iou": 0.09211987764956579,
+        "global_iou": 0.028923639848412248
+      },
+      {
+        "architecture": "MobileNetV3 U-Net",
+        "coverage_category": "Sparse",
+        "samples": 22,
+        "mean_iou": 0.3239457298241777,
+        "global_iou": 0.2548650007748579
+      },
+      {
+        "architecture": "MobileNetV3 U-Net",
+        "coverage_category": "Moderate",
+        "samples": 8,
+        "mean_iou": 0.5680514683210657,
+        "global_iou": 0.5333664688715684
+      },
+      {
+        "architecture": "MobileNetV3 U-Net",
+        "coverage_category": "High",
+        "samples": 11,
+        "mean_iou": 0.710980194741394,
+        "global_iou": 0.7162151664470728
+      },
+      {
+        "architecture": "ResNet18 U-Net",
+        "coverage_category": "Water-free",
+        "samples": 7,
+        "mean_iou": 0.0,
+        "global_iou": 0.0
+      },
+      {
+        "architecture": "ResNet18 U-Net",
+        "coverage_category": "Very sparse",
+        "samples": 10,
+        "mean_iou": 0.04815736710503232,
+        "global_iou": 0.02492194990044003
+      },
+      {
+        "architecture": "ResNet18 U-Net",
+        "coverage_category": "Sparse",
+        "samples": 22,
+        "mean_iou": 0.21627567072905984,
+        "global_iou": 0.1661619897369516
+      },
+      {
+        "architecture": "ResNet18 U-Net",
+        "coverage_category": "Moderate",
+        "samples": 8,
+        "mean_iou": 0.5157714445068023,
+        "global_iou": 0.4819147543676388
+      },
+      {
+        "architecture": "ResNet18 U-Net",
+        "coverage_category": "High",
+        "samples": 11,
+        "mean_iou": 0.697593331138081,
+        "global_iou": 0.7023492795961794
+      },
+      {
+        "architecture": "U-Net",
+        "coverage_category": "Water-free",
+        "samples": 7,
+        "mean_iou": 0.0,
+        "global_iou": 0.0
+      },
+      {
+        "architecture": "U-Net",
+        "coverage_category": "Very sparse",
+        "samples": 10,
+        "mean_iou": 0.03373979336158186,
+        "global_iou": 0.019033790657935028
+      },
+      {
+        "architecture": "U-Net",
+        "coverage_category": "Sparse",
+        "samples": 22,
+        "mean_iou": 0.16875802453537156,
+        "global_iou": 0.11731458007611763
+      },
+      {
+        "architecture": "U-Net",
+        "coverage_category": "Moderate",
+        "samples": 8,
+        "mean_iou": 0.4583467460510204,
+        "global_iou": 0.41962956785731625
+      },
+      {
+        "architecture": "U-Net",
+        "coverage_category": "High",
+        "samples": 11,
+        "mean_iou": 0.6760460429742413,
+        "global_iou": 0.6885520281049125
+      }
+    ]
+  },
+  "water_free": {
+    "filename": "water_free_architecture_comparison.csv",
+    "sha256": "ebf47acde0c02ef9a8baff4a24f560e015dd66c70990fbaa6552c20f7938ecaa",
+    "rows": [
+      {
+        "architecture": "ResNet18 U-Net",
+        "samples": 7,
+        "global_fpr_percent": 13.868595914322082,
+        "clean_predictions": 0
+      },
+      {
+        "architecture": "MobileNetV3 U-Net",
+        "samples": 7,
+        "global_fpr_percent": 14.0538353374911,
+        "clean_predictions": 0
+      },
+      {
+        "architecture": "Baseline CNN",
+        "samples": 7,
+        "global_fpr_percent": 15.899289163667255,
+        "clean_predictions": 0
+      },
+      {
+        "architecture": "U-Net",
+        "samples": 7,
+        "global_fpr_percent": 21.667321378253487,
+        "clean_predictions": 0
+      }
+    ]
+  },
+  "pipeline": {
+    "filename": "pipeline_mode_comparison.csv",
+    "sha256": "c61ceafd0360f1904a0f963c59b655f38c0c66f7617f8b5dd69a45d35260f79c",
+    "rows": [
+      {
+        "mode": "Full pipeline",
+        "storage": "memory",
+        "processing_ms": 3405.7356999837793
+      },
+      {
+        "mode": "Inference only",
+        "storage": "memory",
+        "processing_ms": 1542.5157000427134
+      },
+      {
+        "mode": "Raster + area",
+        "storage": "memory",
+        "processing_ms": 977.28819999611
+      },
+      {
+        "mode": "Disk-backed full",
+        "storage": "disk",
+        "processing_ms": 3047.6236999966204
+      }
+    ]
+  },
+  "provenance": {
+    "methodology": "e26bee5eb2b6b51d59500d8651b38a8e855a746c53e11c22fb20935713346b9a",
+    "geography": "9317883db32c2762c0a2cced54198f3a24528ee95743b7e868d82338e93eb24d",
+    "regions": {
+      "train": [
+        "USA",
+        "India",
+        "Paraguay",
+        "Ghana",
+        "Sri-Lanka",
+        "Somalia",
+        "Bolivia"
+      ],
+      "val": [
+        "Mekong",
+        "Nigeria"
+      ],
+      "test": [
+        "Pakistan",
+        "Spain"
+      ]
+    },
+    "model_card": "353b9c49fd463cf9c535a5ea67e5058376fb36db3d87a7d76b8a2e6f66e08c03"
+  }
+}

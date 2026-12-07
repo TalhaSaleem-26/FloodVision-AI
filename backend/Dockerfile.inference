@@ -1,0 +1,19 @@
+FROM python:3.12.10-slim@sha256:fd95fa221297a88e1cf49c55ec1828edd7c5a428187e67b5d1805692d11588db AS dependencies
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PIP_DISABLE_PIP_VERSION_CHECK=1
+WORKDIR /service
+COPY backend/requirements.txt backend/requirements.inference.txt ./
+COPY ml/pyproject.toml /build/ml/pyproject.toml
+COPY ml/src/ /build/ml/src/
+RUN python -m pip install --no-cache-dir torch==2.11.0 torchvision==0.26.0 --index-url https://download.pytorch.org/whl/cpu \
+    && python -m pip install --no-cache-dir -r requirements.txt -c requirements.inference.txt /build/ml \
+    && python -m pip check
+
+FROM dependencies AS worker
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends libexpat1 \
+    && rm -rf /var/lib/apt/lists/*
+COPY backend/requirements.inference.lock.txt /service/requirements.inference.lock.txt
+RUN python -c 'from pathlib import Path; from subprocess import check_output; actual = check_output(["python", "-m", "pip", "freeze", "--all", "--exclude", "floodvision"], text=True); expected = Path("requirements.inference.lock.txt").read_text(); assert actual == expected, "Inference dependency resolution differs from the verified lock"'
+COPY backend/app ./app
+USER 65534:65534
+CMD ["python", "-m", "app.workers.inference_worker"]
